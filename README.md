@@ -1,0 +1,2 @@
+# Despliegue-Automatizado-de-Infraestructura-Web-Multicapa-con-Docker
+Diseño y contenerización de una arquitectura web modular orientada a microservicios. DevOps empaquetando servicios con Docker y desplegándolos sobre un servidor virtualizado Linux. Incluye la configuración de redes TCP/IP aisladas entre contenedores, optimización de imágenes y control de versiones colaborativo utilizando Git y GitHub.
