@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker and local runtime artifacts
+docker-compose.override.yml
+*.pid
+*.seed
+*.local
+
+# PostgreSQL / Redis local data if bind mounts are ever used
+postgres-data/
+redis-data/
+data/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test and cache directories
+.cache/
+.pytest_cache/
+.turbo/
+.vite/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
