@@ -10,11 +10,12 @@ COPY . .
 
 RUN npm run build
 
-FROM nginx:1.27-alpine AS production
+FROM ghcr.io/nginx/nginx-unprivileged:stable-alpine AS production
 
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
 
-EXPOSE 80
+USER 101:101
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]
 
