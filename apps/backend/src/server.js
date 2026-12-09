@@ -5,6 +5,9 @@ import cache, { connectCache } from './services/cache.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('PORT must be an integer between 1 and 65535');
+}
 const tasksCacheKey = 'tasks:all';
 const cacheTtlSeconds = 60;
 
@@ -50,7 +53,7 @@ app.get('/api/tasks', async (_req, res) => {
       data: rows
     });
   } catch (error) {
-    console.error('Failed to fetch tasks', error);
+    console.error(JSON.stringify({ event: 'tasks_fetch_failed', type: error?.name ?? 'UnknownError' }));
 
     return res.status(500).json({
       error: 'Failed to fetch tasks'
@@ -63,13 +66,12 @@ async function startServer() {
     await connectCache();
 
     app.listen(port, '0.0.0.0', () => {
-      console.log(`Backend API listening on port ${port}`);
+      console.log(JSON.stringify({ event: 'server_listening', port }));
     });
   } catch (error) {
-    console.error('Failed to start backend API', error);
+    console.error(JSON.stringify({ event: 'startup_failed', type: error?.name ?? 'UnknownError' }));
     process.exit(1);
   }
 }
 
 startServer();
-

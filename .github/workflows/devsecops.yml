@@ -1,0 +1,24 @@
+name: DevSecOps
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - name: Check JavaScript and run smoke test
+        env:
+          HTTP_PORT: '8081'
+          POSTGRES_PASSWORD: ${{ github.sha }}
+        run: |
+          node --check apps/backend/src/server.js
+          node --check apps/backend/src/db/index.js
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 120
+          curl --retry 5 --retry-connrefused --retry-delay 2 --fail --silent http://127.0.0.1:8081/api/tasks | jq -e '.data | type == "array"'
+      - name: Scan tracked source
+        run: docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.69.3 fs --scanners secret,misconfig --severity HIGH,CRITICAL --exit-code 1 /repo

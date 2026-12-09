@@ -1,33 +1,18 @@
-name: CI
+name: Build manual de Compose
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+on: workflow_dispatch
+
+permissions:
+  contents: read
 
 jobs:
   validate-and-build:
-    name: Validate Compose and Build Images
     runs-on: ubuntu-latest
-
+    env:
+      POSTGRES_PASSWORD: ${{ github.sha }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Show Docker versions
-        run: |
-          docker version
-          docker compose version
-
-      - name: Validate Docker Compose syntax
-        run: docker compose config
-
-      - name: Build backend image
-        run: docker compose build backend-api
-
-      - name: Build frontend image
-        run: docker compose build frontend
-
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker compose build backend-api frontend
