@@ -1,6 +1,7 @@
 # Task Manager Multicapa con Docker
 
-![CI](https://img.shields.io/badge/GitHub%20Actions-build%20passing-brightgreen)
+[![DevSecOps](https://github.com/jorgemusin2005-droid/Despliegue-Automatizado-de-Infraestructura-Web-Multicapa-con-Docker/actions/workflows/devsecops.yml/badge.svg)](https://github.com/jorgemusin2005-droid/Despliegue-Automatizado-de-Infraestructura-Web-Multicapa-con-Docker/actions/workflows/devsecops.yml)
+
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
@@ -105,6 +106,8 @@ cp .env.example .env
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\infrastructure\scripts\manage.ps1 up
 ```
+
+Configura `POSTGRES_PASSWORD` en `.env` antes de iniciar el stack.
 
 ### 4. Alternativa Con Docker Compose
 
@@ -232,3 +235,7 @@ Para diagnostico local, logs, pruebas HTTP y errores comunes, revisa:
 
 - [docs/troubleshooting.md](docs/troubleshooting.md)
 
+
+## Security Considerations
+
+Completa `POSTGRES_PASSWORD` con un valor único. Cambiar la variable no rota una contraseña en un volumen PostgreSQL ya inicializado. Adminer escucha sólo en loopback. El proxy publica HTTP para la demostración y necesita TLS y control de acceso antes de exponer la API de tareas.

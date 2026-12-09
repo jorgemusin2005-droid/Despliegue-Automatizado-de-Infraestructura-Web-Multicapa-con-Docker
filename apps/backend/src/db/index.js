@@ -15,8 +15,7 @@ const pool = new Pool({
 });
 
 pool.on('error', (error) => {
-  console.error('Unexpected PostgreSQL client error', error);
+  console.error(JSON.stringify({ event: 'postgres_client_error', type: error.name }));
 });
 
 export default pool;
-
